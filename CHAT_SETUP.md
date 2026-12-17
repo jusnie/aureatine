@@ -1,6 +1,30 @@
-# Aureatine AI — Groq-hosted model
+# Aureatine AI — Google Gemini
 
-## Current provider: Groq (replaces NVIDIA)
+## Current provider: Google Gemini (replaces Groq)
+`api/chat.js` calls the Gemini API at `https://generativelanguage.googleapis.com/v1beta/models/<model>:streamGenerateContent?alt=sse` (or `:generateContent` for the non-streaming path). The key travels in the `x-goog-api-key` header, never in the URL. The frontend sends `provider: 'gemini'`; requests that still say `groq` or `nvidia` are rejected so users re-consent to Google processing.
+
+Vercel project → Settings → Environment Variables:
+- Add `GEMINI_API_KEY` (Sensitive, Production). It must be the real Google AI Studio API key.
+- Optional: `GEMINI_MODEL`. Server default is `gemini-3.8-flash`. `gemini-3.5-flash-lite` is the cheaper stable alternative.
+- Keep `CHAT_ENABLED=true`.
+- Remove `GROQ_API_KEY`, `GROQ_MODEL`, `NVIDIA_API_KEY` and `NVIDIA_MODEL` once Gemini is working.
+- Redeploy so the new `api/chat.js` and frontend go live. Saving variables alone does not switch providers.
+
+Check: open `/api/chat` in a browser. It should show `"provider":"gemini"` and `"available":true`. That only checks the key is set, not that Gemini accepts it.
+
+Notes on Gemini specifics:
+- Message history is sent as `contents` with roles `user` / `model`; the system prompt is `systemInstruction`.
+- `STOP` and `MAX_TOKENS` are normal finishes; `SAFETY`, `RECITATION`, `BLOCKLIST`, `PROHIBITED_CONTENT` and `SPII` are treated as refusals, and a blocked prompt arrives as `promptFeedback.blockReason`.
+- Thought summaries (`parts[].thought === true`) are filtered out server-side and never streamed to the page.
+- `MAX_TOKENS` is reported to the browser as `truncated`, the same way the earlier `length` finish reason was.
+
+Terms: https://ai.google.dev/gemini-api/terms . Review them before public launch.
+
+`node checks/gemini-api.mjs` exercises the provider contract with mocked transport: offline and available states, stale-provider rejection, origin checks, model override and id validation, thought filtering, history roles, streaming deltas, refusal, truncation, sanitized provider errors and throttling. It is not a live model call. `checks/chat-api.mjs` and `checks/nvidia-api.mjs` describe the retired NVIDIA/Groq providers and are kept as history.
+
+The Groq and NVIDIA notes below are kept for history.
+
+## Previous provider: Groq (historical)
 `api/chat.js` now calls Groq's OpenAI-compatible endpoint `https://api.groq.com/openai/v1/chat/completions`. The frontend sends `provider: 'groq'`, and requests that still say `nvidia` are rejected so users re-consent to Groq processing.
 
 Vercel project → Settings → Environment Variables:
