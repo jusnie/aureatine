@@ -90,10 +90,17 @@ export default async function handler(req, res) {
         })
       })
       if (!result.ok) {
+        // Keep the diagnostic short and free of anything credential-shaped: only the
+        // HTTP status, the provider's status token and a trimmed message.
+        let code = String(result.status), detail = ''
+        try {
+          const parsed = JSON.parse(await result.text())
+          if (parsed?.error?.status) code += ':' + String(parsed.error.status).slice(0, 32)
+          if (parsed?.error?.message) detail = String(parsed.error.message).replace(/[^\x20-\x7E]/g, '').replace(/AIza[\w-]*/g, '[redacted]').slice(0, 140)
+        } catch { /* Body already consumed or not JSON. */ }
         const error = result.status === 429 ? 'The AI provider has reached its usage limit. Please try later.' : 'The AI provider is unavailable or needs configuration. Please try later.'
-        await result.body?.cancel?.()
-        if (started) { send({type:'error',error}); res.end(); return }
-        return reply(res, result.status === 429 ? 429 : 502, {error})
+        if (started) { send({type:'error',error,code,detail}); res.end(); return }
+        return reply(res, result.status === 429 ? 429 : 502, {error,code,detail})
       }
       const mayRetry = () => attempt === 0 && !controller.signal.aborted && deadline - Date.now() >= CHAT_RECOVERY_MIN_REMAINING_MS
       if (!streaming) {
