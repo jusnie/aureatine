@@ -1,1 +1,10 @@
-{"error":"The AI provider is unavailable or needs configuration. Please try later.","code":"503:UNAVAILABLE","detail":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."}
+data: {"type":"start"}
+
+data: {"type":"delta","text":"Aureatine is"}
+
+data: {"type":"delta","text":" a protein-shake startup partnered with APEX Fitness Gym located in Valenzuela"}
+
+data: {"type":"delta","text":", Metro Manila."}
+
+data: {"type":"done","truncated":false}
+
