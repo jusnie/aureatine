@@ -6,6 +6,7 @@
 Vercel project → Settings → Environment Variables:
 - Add `GEMINI_API_KEY` (Sensitive, Production). It must be the real Google AI Studio API key.
 - Optional: `GEMINI_MODEL`. Server default is `gemini-3.8-flash`. `gemini-3.5-flash-lite` is the cheaper stable alternative.
+- Optional: `GEMINI_FALLBACK_MODEL`, default `gemini-3.5-flash-lite`. Gemini Flash answers `503 UNAVAILABLE` under demand spikes, so the single retry runs on this second model instead of repeating the overloaded one. Non-overload rejections (400/403/404) are returned immediately and do not consume the retry.
 - Keep `CHAT_ENABLED=true`.
 - Remove `GROQ_API_KEY`, `GROQ_MODEL`, `NVIDIA_API_KEY` and `NVIDIA_MODEL` once Gemini is working.
 - Redeploy so the new `api/chat.js` and frontend go live. Saving variables alone does not switch providers.
