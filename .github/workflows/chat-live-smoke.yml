@@ -1,0 +1,69 @@
+name: chat-live-smoke
+# Temporary: proves the deployed /api/chat can talk to Google Gemini end to end.
+on:
+  push:
+    paths:
+      - '.github/workflows/chat-live-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Streaming request (the path the website uses)
+        id: stream
+        run: |
+          mkdir -p .smoke
+          code=$(curl -sS -m 100 -N -o .smoke/stream.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            -d '{"provider":"gemini","stream":true,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"In one short sentence, what is Aureatine? Answer in under 25 words."}]}' \
+            https://aureatine.cc.cd/api/chat) || code="curl-failed"
+          echo "$code" > .smoke/stream-status.txt
+          echo "HTTP status: $code"
+          head -c 1500 .smoke/stream.txt; echo
+
+      - name: Non-streaming request
+        run: |
+          code=$(curl -sS -m 100 -N -o .smoke/json.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            -d '{"provider":"gemini","stream":false,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"Reply with exactly: ping"}]}' \
+            https://aureatine.cc.cd/api/chat) || code="curl-failed"
+          echo "$code" > .smoke/json-status.txt
+          echo "HTTP status: $code"; head -c 800 .smoke/json.txt; echo
+
+      - name: Stale provider must be rejected
+        run: |
+          code=$(curl -sS -m 30 -o .smoke/stale.txt -w '%{http_code}' \
+            -H 'Content-Type: application/json' \
+            -d '{"provider":"groq","stream":true,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"hi"}]}' \
+            https://aureatine.cc.cd/api/chat)
+          echo "$code" > .smoke/stale-status.txt
+          echo "status: $code"; head -c 400 .smoke/stale.txt; echo
+
+      - name: Commit diagnostics so the harness can read them
+        if: always()
+        run: |
+          git config user.name "chat-smoke"
+          git config user.email "chat-smoke@users.noreply.github.com"
+          git add -f .smoke
+          git commit -m "smoke diagnostics [skip ci]" || echo "nothing to commit"
+          git push || echo "push failed"
+
+      - name: Assertions
+        if: always()
+        run: |
+          echo "== assertions =="
+          [ "$(cat .smoke/stream-status.txt)" = "200" ] || { echo "FAIL: streaming status"; exit 1; }
+          grep -q '"type":"error"' .smoke/stream.txt && { echo "FAIL: server sent an error event"; exit 1; }
+          grep -q '"type":"delta"' .smoke/stream.txt || { echo "FAIL: no answer text"; exit 1; }
+          grep -q '"type":"done"' .smoke/stream.txt || { echo "FAIL: stream never completed"; exit 1; }
+          [ "$(cat .smoke/json-status.txt)" = "200" ] || { echo "FAIL: non-streaming status"; exit 1; }
+          grep -q '"reply"' .smoke/json.txt || { echo "FAIL: no reply field"; exit 1; }
+          [ "$(cat .smoke/stale-status.txt)" = "400" ] || { echo "FAIL: stale provider accepted"; exit 1; }
+          echo "ALL ASSERTIONS PASSED"
