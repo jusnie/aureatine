@@ -16,12 +16,15 @@ jobs:
     steps:
       - name: Streaming request and assertions (the path the website uses)
         run: |
-          set -o pipefail
           echo "== POST stream:true =="
-          curl -sS -m 100 -N --fail-with-body -w '\nHTTP %{http_code}\n' \
+          code=$(curl -sS -m 100 -N -o /tmp/stream.txt -w '%{http_code}' \
             -H 'Content-Type: application/json' \
             -d '{"provider":"gemini","stream":true,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"In one short sentence, what is Aureatine? Answer in under 25 words."}]}' \
-            https://aureatine.cc.cd/api/chat | tee /tmp/stream.txt | head -c 3000
+            https://aureatine.cc.cd/api/chat)
+          echo "HTTP status: $code"
+          echo "--- first 1200 bytes of the stream ---"
+          head -c 1200 /tmp/stream.txt; echo
+          [ "$code" = "200" ] || { echo "FAIL: expected 200"; exit 1; }
 
           echo
           echo "== assertions =="
@@ -54,12 +57,13 @@ jobs:
 
       - name: Non-streaming request
         run: |
-          set -o pipefail
           echo "== POST stream:false =="
-          curl -sS -m 100 -N --fail-with-body -w '\nHTTP %{http_code}\n' \
+          code=$(curl -sS -m 100 -N -o /tmp/json.txt -w '%{http_code}' \
             -H 'Content-Type: application/json' \
             -d '{"provider":"gemini","stream":false,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"Reply with exactly: ping"}]}' \
-            https://aureatine.cc.cd/api/chat | tee /tmp/json.txt | head -c 1200
+            https://aureatine.cc.cd/api/chat)
+          echo "HTTP status: $code"; cat /tmp/json.txt; echo
+          [ "$code" = "200" ] || { echo "FAIL: expected 200"; exit 1; }
           grep -q '"reply"' /tmp/json.txt || { echo "FAIL: no reply field"; exit 1; }
           echo "reply field: present"
 
