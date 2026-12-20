@@ -67,7 +67,11 @@ export default async function handler(req, res) {
     calculatorContext = '\nCALCULATOR ESTIMATES (computed by this server): ' + nutritionContext(estimate)
   }
   const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
-  if (!/^[a-zA-Z0-9._-]+$/.test(model)) return reply(res, 503, { error: 'The assistant needs a configuration update.' })
+  const fallbackModel = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite'
+  if (![model, fallbackModel].every(id => /^[a-zA-Z0-9._-]+$/.test(id))) return reply(res, 503, { error: 'The assistant needs a configuration update.' })
+  // Gemini Flash models return 503 UNAVAILABLE under demand spikes, so the second
+  // attempt runs on a second model instead of burning the retry on the same one.
+  const modelLadder = [...new Set([model, fallbackModel])]
   const streaming = body.stream === true && typeof res.write === 'function'
   const controller = new AbortController()
   const deadline = Date.now() + CHAT_SERVER_TIMEOUT_MS
@@ -77,10 +81,12 @@ export default async function handler(req, res) {
   let started = false, answerSent = false
   const send = data => { if (!res.destroyed && !res.writableEnded) res.write(`data: ${JSON.stringify(data)}\n\n`) }
   try {
-    // Retry only a completed, empty answer, within the original deadline.
+    // One retry, shared by empty answers and provider overload, within the deadline.
+    // The retry walks to the next model in the ladder.
     for (let attempt = 0; attempt < 2; attempt++) {
+      const activeModel = modelLadder[Math.min(attempt, modelLadder.length - 1)]
       const method = streaming ? 'streamGenerateContent?alt=sse' : 'generateContent'
-      const result = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${method}`, {
+      const result = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:${method}`, {
         method: 'POST', signal: controller.signal,
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
         body: JSON.stringify({
@@ -98,6 +104,11 @@ export default async function handler(req, res) {
           if (parsed?.error?.status) code += ':' + String(parsed.error.status).slice(0, 32)
           if (parsed?.error?.message) detail = String(parsed.error.message).replace(/[^\x20-\x7E]/g, '').replace(/AIza[\w-]*/g, '[redacted]').slice(0, 140)
         } catch { /* Body already consumed or not JSON. */ }
+        const overloaded = [429, 500, 502, 503, 504].includes(result.status)
+        if (overloaded && !started && attempt === 0 && !controller.signal.aborted && deadline - Date.now() >= CHAT_RECOVERY_MIN_REMAINING_MS) {
+          await new Promise(resolve => setTimeout(resolve, 400))
+          continue
+        }
         const error = result.status === 429 ? 'The AI provider has reached its usage limit. Please try later.' : 'The AI provider is unavailable or needs configuration. Please try later.'
         if (started) { send({type:'error',error,code,detail}); res.end(); return }
         return reply(res, result.status === 429 ? 429 : 502, {error,code,detail})

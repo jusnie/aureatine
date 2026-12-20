@@ -116,6 +116,28 @@ try {
   assert.equal(last.type, 'done')
   assert.equal(last.truncated, true)
 
+  // Overload on the primary model must fall through to the fallback model.
+  const ladder = []
+  globalThis.fetch = async url => {
+    ladder.push(String(url))
+    if (ladder.length === 1) return { ok: false, status: 503, text: async () => JSON.stringify({ error: { status: 'UNAVAILABLE', message: 'high demand' } }) }
+    return { ok: true, json: async () => candidate('Fallback answered.', 'STOP') }
+  }
+  const fell = json()
+  await handler(request('POST', valid, 'ladder'), fell)
+  assert.equal(fell.statusCode, 200)
+  assert.equal(fell.payload.reply, 'Fallback answered.')
+  assert.match(ladder[0], /gemini-3\.8-flash:generateContent/)
+  assert.match(ladder[1], /gemini-3\.5-flash-lite:generateContent/)
+
+  // A non-overload rejection must not consume the retry.
+  const strict = []
+  globalThis.fetch = async url => { strict.push(String(url)); return { ok: false, status: 400, text: async () => JSON.stringify({ error: { status: 'INVALID_ARGUMENT', message: 'bad field' } }) } }
+  const rejected = json()
+  await handler(request('POST', valid, 'no-ladder'), rejected)
+  assert.equal(rejected.statusCode, 502)
+  assert.equal(strict.length, 1)
+
   // Provider errors stay sanitized and throttling still holds.
   globalThis.fetch = async () => ({ ok: false, status: 503 })
   const failure = json()
