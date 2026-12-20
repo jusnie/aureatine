@@ -116,6 +116,18 @@ try {
   assert.equal(last.type, 'done')
   assert.equal(last.truncated, true)
 
+  // Thinking budget is opt-in, forwarded, and validated.
+  process.env.GEMINI_THINKING_LEVEL = 'low'
+  const thought = []
+  globalThis.fetch = async (url, options) => { thought.push(JSON.parse(options.body)); return { ok: true, json: async () => candidate('Short.', 'STOP') } }
+  await handler(request('POST', valid, 'thinking'), json())
+  assert.equal(thought[0].generationConfig.thinkingConfig.thinkingLevel, 'low')
+  process.env.GEMINI_THINKING_LEVEL = 'nonsense'
+  const badThinking = json()
+  await handler(request('POST', valid, 'thinking-bad'), badThinking)
+  assert.equal(badThinking.statusCode, 503)
+  delete process.env.GEMINI_THINKING_LEVEL
+
   // Overload on the primary model must fall through to the fallback model.
   const ladder = []
   globalThis.fetch = async url => {

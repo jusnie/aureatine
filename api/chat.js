@@ -68,6 +68,10 @@ export default async function handler(req, res) {
   }
   const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
   const fallbackModel = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite'
+  // Optional thinking budget. Flash 3.x spends a variable amount of time thinking,
+  // which shows up as an occasional 50s wait for a one-line answer.
+  const thinkingLevel = process.env.GEMINI_THINKING_LEVEL
+  if (thinkingLevel !== undefined && !['low', 'high', 'medium', 'minimal'].includes(thinkingLevel)) return reply(res, 503, { error: 'The assistant needs a configuration update.' })
   if (![model, fallbackModel].every(id => /^[a-zA-Z0-9._-]+$/.test(id))) return reply(res, 503, { error: 'The assistant needs a configuration update.' })
   // Gemini Flash models return 503 UNAVAILABLE under demand spikes, so the second
   // attempt runs on a second model instead of burning the retry on the same one.
@@ -92,7 +96,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: INSTRUCTIONS + calculatorContext + (calculatorContext ? '\nKeep this explanation under 100 words. State the supplied maintenance and protein estimates accurately, then give two practical next steps. Do not repeat the full calculator input list.' : '\nFor simple questions answer in one or two sentences. Otherwise use at most 120 words.') }] },
           contents: body.messages.map(({ role, content }) => ({ role: role === 'assistant' ? 'model' : 'user', parts: [{ text: content }] })),
-          generationConfig: { temperature: .5, topP: 1, maxOutputTokens: attempt ? 2560 : calculatorContext ? 1800 : 1200 }
+          generationConfig: { temperature: .5, topP: 1, maxOutputTokens: attempt ? 2560 : calculatorContext ? 1800 : 1200, ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}) }
         })
       })
       if (!result.ok) {
