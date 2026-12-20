@@ -1,0 +1,35 @@
+name: chat-live-smoke
+# Temporary: proves the deployed /api/chat can talk to Google Gemini end to end.
+on:
+  push:
+    paths:
+      - '.github/workflows/chat-live-smoke.yml'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Streaming request (the path the website uses)
+        run: |
+          echo "== POST stream:true =="
+          curl -sS -m 100 -N --fail-with-body -w '\nHTTP %{http_code}\n' \
+            -H 'Content-Type: application/json' \
+            -d '{"provider":"gemini","stream":true,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"In one short sentence, what is Aureatine? Answer in under 25 words."}]}' \
+            https://aureatine.cc.cd/api/chat | head -c 4000
+
+      - name: Non-streaming request
+        run: |
+          echo "== POST stream:false =="
+          curl -sS -m 100 -N --fail-with-body -w '\nHTTP %{http_code}\n' \
+            -H 'Content-Type: application/json' \
+            -d '{"provider":"gemini","stream":false,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"Reply with exactly: ping"}]}' \
+            https://aureatine.cc.cd/api/chat | head -c 2000
+
+      - name: Stale provider must be rejected
+        run: |
+          echo "== POST provider:groq (should be 400) =="
+          curl -sS -m 30 -w '\nHTTP %{http_code}\n' \
+            -H 'Content-Type: application/json' \
+            -d '{"provider":"groq","stream":true,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"hi"}]}' \
+            https://aureatine.cc.cd/api/chat | head -c 600
