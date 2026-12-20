@@ -1,6 +1,1 @@
-data: {"type":"start"}
-
-data: {"type":"delta","text":"Aureatine is a protein-shake startup partnered with APEX Fitness Gym, offering fitness nutrition support and rewards."}
-
-data: {"type":"done","truncated":false}
-
+{"error":"The AI provider is unavailable or needs configuration. Please try later.","code":"503:UNAVAILABLE","detail":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."}

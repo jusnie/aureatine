@@ -1,1 +1,1 @@
-{"error":"The assistant did not finish within 50 seconds. Please try again shortly."}
+{"error":"The AI provider is unavailable or needs configuration. Please try later.","code":"503:UNAVAILABLE","detail":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."}
