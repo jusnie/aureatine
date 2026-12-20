@@ -6,30 +6,77 @@ on:
       - '.github/workflows/chat-live-smoke.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - name: Streaming request (the path the website uses)
+      - name: Streaming request and assertions (the path the website uses)
         run: |
+          set -o pipefail
           echo "== POST stream:true =="
           curl -sS -m 100 -N --fail-with-body -w '\nHTTP %{http_code}\n' \
             -H 'Content-Type: application/json' \
             -d '{"provider":"gemini","stream":true,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"In one short sentence, what is Aureatine? Answer in under 25 words."}]}' \
-            https://aureatine.cc.cd/api/chat | head -c 4000
+            https://aureatine.cc.cd/api/chat | tee /tmp/stream.txt | head -c 3000
+
+          echo
+          echo "== assertions =="
+          grep -q '"type":"start"' /tmp/stream.txt && echo "start event: present"
+          grep -q '"type":"delta"' /tmp/stream.txt && echo "delta event: present"
+          grep -q '"type":"done"'  /tmp/stream.txt && echo "done event: present"
+          grep -q '"type":"error"' /tmp/stream.txt && { echo "ERROR EVENT FOUND"; exit 1; } || echo "no error event: good"
+          grep -q '"type":"delta"' /tmp/stream.txt || { echo "FAIL: no answer text"; exit 1; }
+          grep -q '"type":"done"'  /tmp/stream.txt || { echo "FAIL: stream never completed"; exit 1; }
+
+          python3 - <<'PY'
+          import json
+          text = ''
+          for line in open('/tmp/stream.txt', encoding='utf-8', errors='replace'):
+              line = line.strip()
+              if line.startswith('data: '):
+                  try:
+                      event = json.loads(line[6:])
+                  except Exception:
+                      continue
+                  if event.get('type') == 'delta':
+                      text += event.get('text', '')
+          answer = text.strip()
+          open('/tmp/answer.txt', 'w', encoding='utf-8').write(answer[:800])
+          print('ANSWER TEXT:', repr(answer[:400]))
+          print('ANSWER CHARS:', len(answer))
+          if len(answer) < 3:
+              raise SystemExit('FAIL: answer was empty')
+          PY
 
       - name: Non-streaming request
         run: |
+          set -o pipefail
           echo "== POST stream:false =="
           curl -sS -m 100 -N --fail-with-body -w '\nHTTP %{http_code}\n' \
             -H 'Content-Type: application/json' \
             -d '{"provider":"gemini","stream":false,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"Reply with exactly: ping"}]}' \
-            https://aureatine.cc.cd/api/chat | head -c 2000
+            https://aureatine.cc.cd/api/chat | tee /tmp/json.txt | head -c 1200
+          grep -q '"reply"' /tmp/json.txt || { echo "FAIL: no reply field"; exit 1; }
+          echo "reply field: present"
 
       - name: Stale provider must be rejected
         run: |
-          echo "== POST provider:groq (should be 400) =="
-          curl -sS -m 30 -w '\nHTTP %{http_code}\n' \
+          echo "== POST provider:groq (expect 400) =="
+          code=$(curl -sS -m 30 -o /tmp/stale.txt -w '%{http_code}' \
             -H 'Content-Type: application/json' \
             -d '{"provider":"groq","stream":true,"consent":true,"adultConfirmed":true,"messages":[{"role":"user","content":"hi"}]}' \
-            https://aureatine.cc.cd/api/chat | head -c 600
+            https://aureatine.cc.cd/api/chat)
+          echo "status: $code"; cat /tmp/stale.txt; echo
+          [ "$code" = "400" ] || { echo "FAIL: stale provider not rejected"; exit 1; }
+
+      - name: Publish the answer for the transcript
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          body=$(printf '### Live Gemini smoke test\n\nReply from production `aureatine.cc.cd`:\n\n> %s\n' "$(cat /tmp/answer.txt)")
+          gh api -X POST /repos/jusnie/aureatine/issues/1/comments -f body="$body" --jq '.html_url'
