@@ -1,8 +1,10 @@
 data: {"type":"start"}
 
-data: {"type":"delta","text":"Aureatine is a protein-shake startup partnered with"}
+data: {"type":"delta","text":"Aureatine is"}
 
-data: {"type":"delta","text":" APEX Fitness Gym in Valenzuela."}
+data: {"type":"delta","text":" a protein-shake startup partnered with APEX Fitness Gym in Valenzuela,"}
+
+data: {"type":"delta","text":" offering rewards through the Aurels system."}
 
 data: {"type":"done","truncated":false}
 
