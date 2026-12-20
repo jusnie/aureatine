@@ -6,3 +6,6 @@ dist/
 # Safe public templates/config only; all other environment files stay ignored.
 !.env.example
 !.env.production
+
+# Temporary smoke diagnostics from the chat live-test workflow
+.smoke/

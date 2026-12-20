@@ -20,6 +20,18 @@ Notes on Gemini specifics:
 - Thought summaries (`parts[].thought === true`) are filtered out server-side and never streamed to the page.
 - `MAX_TOKENS` is reported to the browser as `truncated`, the same way the earlier `length` finish reason was.
 
+Production configuration (Vercel, Production target only — no VITE_ prefix):
+
+| Key | Value | Why |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | (sensitive) | Google AI Studio key. |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | `gemini-3.8-flash` returned 503 UNAVAILABLE under demand spikes and produced intermittent 50s waits. Flash Lite answered every smoke run. |
+| `GEMINI_FALLBACK_MODEL` | `gemini-3.8-flash` | Used when Lite is overloaded, so the retry buys a different queue. |
+| `GEMINI_THINKING_LEVEL` | `low` | Caps thinking time on a chat UI that should answer in seconds. |
+| `CHAT_ENABLED` | `true` | Existing flag. |
+
+Smoke result on 2026-12-20: three consecutive live runs of the production endpoint returned HTTP 200 with incremental deltas and a completed stream, plus a 200 on the JSON path and a 400 for a stale `provider` value. `GROQ_API_KEY` was removed after those runs.
+
 Terms: https://ai.google.dev/gemini-api/terms . Review them before public launch.
 
 `node checks/gemini-api.mjs` exercises the provider contract with mocked transport: offline and available states, stale-provider rejection, origin checks, model override and id validation, thought filtering, history roles, streaming deltas, refusal, truncation, sanitized provider errors and throttling. It is not a live model call. `checks/chat-api.mjs` and `checks/nvidia-api.mjs` describe the retired NVIDIA/Groq providers and are kept as history.
