@@ -1,1 +1,1 @@
-{"reply":"ping"}
+{"error":"The assistant did not finish within 50 seconds. Please try again shortly."}
