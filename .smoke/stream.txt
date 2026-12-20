@@ -1,1 +1,8 @@
-{"error":"The assistant did not finish within 50 seconds. Please try again shortly."}
+data: {"type":"start"}
+
+data: {"type":"delta","text":"Aureatine is a protein-shake startup partnered with"}
+
+data: {"type":"delta","text":" APEX Fitness Gym in Valenzuela."}
+
+data: {"type":"done","truncated":false}
+
