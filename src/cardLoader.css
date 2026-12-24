@@ -2,7 +2,7 @@
 .cl-stage{position:relative;width:var(--ball);aspect-ratio:1;display:grid;place-items:center}
 .cl-halo{position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(circle,rgba(221,184,146,.6) 0%,rgba(221,184,146,0) 64%);animation:cl-pulse 2.4s ease-in-out infinite;transition:opacity .6s ease}
 .cl-halo--ok{background:radial-gradient(circle,rgba(61,190,122,.5) 0%,rgba(61,190,122,0) 64%);opacity:0}
-.cl-ball{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#EDE0D4;box-shadow:14px 14px 30px rgba(127,85,57,.26),-12px -12px 26px rgba(255,255,255,.6),inset 6px 6px 12px rgba(127,85,57,.12),inset -6px -6px 12px rgba(255,255,255,.55);animation:cl-bob 2.6s ease-in-out infinite;transition:background .6s ease,box-shadow .6s ease}
+.cl-ball{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--base);box-shadow:var(--sh-in);animation:cl-bob 2.6s ease-in-out infinite;transition:background .6s ease,box-shadow .6s ease}
 .cl-liquid{position:absolute;inset:0;background:linear-gradient(180deg,#EAD7C2 0%,#DDB892 50%,#B08968 100%);transform:translateY(100%);will-change:transform;transition:opacity .4s ease}
 .cl-wave{position:absolute;left:0;top:-12px;width:200%;height:24px;fill:rgba(255,255,255,.42);animation:cl-slide 2.4s linear infinite}
 .cl-wave--back{top:-18px;fill:rgba(255,255,255,.2);animation-duration:3.6s;animation-direction:reverse}
@@ -16,7 +16,7 @@
 .cl-label{position:relative;display:grid;margin:0;font-size:12px;font-weight:600;letter-spacing:.32em;color:#9C6644;text-transform:uppercase;white-space:nowrap}
 .cl-loading,.cl-done{grid-area:1/1;transition:opacity .35s ease,transform .35s ease}
 .cl-done{opacity:0;transform:translateY(6px);color:#2f7d4f}
-.cl-root[data-state=done] .cl-ball{background:radial-gradient(circle at 32% 26%,#9BE6B8 0%,#3DBE7A 46%,#2a8f5c 100%);box-shadow:14px 14px 30px rgba(47,125,79,.3),-12px -12px 26px rgba(255,255,255,.6),inset 6px 6px 12px rgba(255,255,255,.28),inset -8px -8px 16px rgba(20,90,55,.22);animation:cl-pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.cl-root[data-state=done] .cl-ball{background:radial-gradient(circle at 32% 26%,#9BE6B8 0%,#3DBE7A 46%,#2a8f5c 100%);box-shadow:var(--sh-in);animation:cl-pop .7s cubic-bezier(.3,1.5,.5,1) both}
 .cl-root[data-state=done] .cl-liquid{opacity:0}
 .cl-root[data-state=done] .cl-halo{opacity:0}
 .cl-root[data-state=done] .cl-halo--ok{opacity:1}

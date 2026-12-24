@@ -10,8 +10,8 @@
   gap: 4px;
   padding: 8px;
   border-radius: 24px;
-  background: #ede0d4;
-  box-shadow: 8px 8px 16px rgba(127, 85, 57, 0.22), -8px -8px 16px rgba(255, 255, 255, 0.7);
+  background: var(--base);
+  box-shadow:var(--sh-out);
 }
 [data-device="mobile"] .mobile-tabbar a,
 [data-device="mobile"] .mobile-tabbar button {
@@ -29,7 +29,7 @@
 }
 [data-device="mobile"] .mobile-tabbar a[aria-current="page"] {
   color: #4a2f20;
-  box-shadow: inset 3px 3px 6px rgba(127, 85, 57, 0.25), inset -3px -3px 6px rgba(255, 255, 255, 0.7);
+  box-shadow:var(--sh-in);
 }
 [data-device="mobile"] .mobile-tabbar a span,
 [data-device="mobile"] .mobile-tabbar button span { white-space: nowrap; }

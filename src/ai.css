@@ -21,12 +21,12 @@
    the white title the stylesheet already asked for: 7.2:1, cream status at 5.6:1. */
 .ai-chat .chat-panel .chat-header{background:#7F5539}
 .ai-chat .chat-header h2{color:#ffffff}
-.ai-chat .chat-header p,.ai-chat .chat-beta{color:#EDE0D4}
-.ai-chat .chat-header .chat-avatar{background:#EDE0D4;border-color:rgba(237,224,212,.45)}
+.ai-chat .chat-header p,.ai-chat .chat-beta{color:var(--base)}
+.ai-chat .chat-header .chat-avatar{background:var(--base);border-color:rgba(237,224,212,.45)}
 /* Solid brown behind the 18+ confirmation: white on tan was 2.8:1. */
 .ai-chat .chat-panel .nutrition-submit{background:#7F5539}
 .ai-chat .chat-panel .coach-age-gate{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
-.ai-empty{margin:2px 0 4px;padding:18px;border:1px dashed rgba(127,85,57,.28);border-radius:12px;font-size:11px;line-height:1.7;color:#6B4A38;text-align:center}
+.ai-empty{margin:2px 0 4px;padding:18px;border:1px dashed var(--line);border-radius:12px;font-size:11px;line-height:1.7;color:#6B4A38;text-align:center}
 .motion-paused .ai-page *,.tab-hidden .ai-page *{animation-play-state:paused!important}
 
 @media(max-width:1000px){

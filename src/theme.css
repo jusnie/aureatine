@@ -1,9 +1,9 @@
 /* Aureatine neumorphism theme.
-   Palette (protein-shake browns): #EDE0D4 base, #E6CCB2, #DDB892, #B08968, #9C6644, #7F5539.
+   Palette (protein-shake browns): var(--base) base, #E6CCB2, #DDB892, #B08968, #9C6644, #7F5539.
    Status: success green, error red. Loaded last in main.jsx so it wins the cascade. */
 
 :root {
-  --base: #ede0d4;
+  --base: var(--base);
   --sand: #e6ccb2;
   --latte: #ddb892;
   --taupe: #b08968;
@@ -13,9 +13,9 @@
   --muted: #6b4a38;
   --success: #2f7d4f;
   --error: #b3261e;
-  --sh-out: 8px 8px 18px rgba(127, 85, 57, 0.22), -6px -6px 16px rgba(255, 255, 255, 0.5);
-  --sh-in: inset 4px 4px 9px rgba(127, 85, 57, 0.2), inset -4px -4px 9px rgba(255, 255, 255, 0.45);
-  --sh-press: inset 3px 3px 7px rgba(127, 85, 57, 0.24), inset -3px -3px 7px rgba(255, 255, 255, 0.4);
+  --sh-out: var(--sh-out);
+  --sh-in: var(--sh-in);
+  --sh-press: var(--sh-in);
   color-scheme: light;
 }
 
@@ -42,7 +42,7 @@ html {
 
 a {
   color: var(--mist);
-  text-decoration-color: rgba(127,85,57,0.28);
+  text-decoration-color: var(--line);
   text-underline-offset: 0.2em;
 }
 
@@ -78,7 +78,7 @@ h1, h2, h3, h4 {
   height: 60vmax;
   right: -20vmax;
   bottom: -26vmax;
-  background: radial-gradient(circle, rgba(127,85,57,0.28), rgba(127,85,57,0) 62%);
+  background: radial-gradient(circle, var(--line), rgba(127,85,57,0) 62%);
   animation: glass-field-b 34s ease-in-out infinite alternate;
 }
 
@@ -118,13 +118,13 @@ h1, h2, h3, h4 {
   background: var(--red);
   border-color: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  box-shadow: 0 12px 30px rgba(156,102,68,0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow:var(--sh-in);
   transition: filter 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
 }
 
 .button.dark:hover {
   filter: brightness(1.12);
-  box-shadow: 0 16px 36px rgba(156,102,68,0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow:var(--sh-in);
 }
 
 .button.light,
@@ -135,7 +135,7 @@ h1, h2, h3, h4 {
 .button.light:hover,
 .button.outline:hover {
   background: var(--glass-strong);
-  border-color: rgba(127,85,57,0.28);
+  border-color: var(--line);
 }
 
 /* Floating controls: solid glass pill so they never mix with text underneath. */
@@ -143,8 +143,8 @@ h1, h2, h3, h4 {
 .back-top {
   background: rgba(127,85,57,0.72);
   color: var(--mist);
-  border-color: rgba(127,85,57,0.28);
-  box-shadow: 0 10px 30px rgba(92,61,46,0.45);
+  border-color: var(--line);
+  box-shadow:var(--sh-out);
   
   
 }
@@ -225,7 +225,7 @@ h1, h2, h3, h4 {
 /* Header: blurred glass so the navigation stays readable over the glow and the content. */
 .header.elevated-nav {
   background: rgba(127,85,57,0.74);
-  border-color: rgba(127,85,57,0.28);
+  border-color: var(--line);
   
   
 }
@@ -233,9 +233,9 @@ h1, h2, h3, h4 {
 @media (max-width: 760px) {
   .header .nav {
     z-index: 80;
-    background-color: #EDE0D4;
+    background-color: var(--base);
     background-image: linear-gradient(180deg, rgba(34, 28, 29, 0.6), rgba(127,85,57,0.4));
-    border-color: rgba(127,85,57,0.28);
+    border-color: var(--line);
     
     
   }
@@ -247,7 +247,7 @@ h1, h2, h3, h4 {
 
 /* Reward brands: a light plate keeps the black logos visible; the action reads as a button. */
 .reward-brand-options .reward-brand-tile .reward-brand-logo {
-  background: #EDE0D4 !important;
+  background: var(--base) !important;
   border-radius: 14px;
   padding: 14px 22px !important;
   display: flex;
@@ -261,7 +261,7 @@ h1, h2, h3, h4 {
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(127,85,57,0.28);
+  border: 1px solid var(--line);
   background: rgba(127,85,57,0.45);
   color: #ffffff;
   transition: background-color 220ms ease, border-color 220ms ease;
@@ -333,8 +333,8 @@ h1, h2, h3, h4 {
 }
 
 .scanner-buttons .photo-upload {
-  border: 1px solid rgba(127,85,57,0.28);
-  background: #EDE0D4;
+  border: 1px solid var(--line);
+  background: var(--base);
   color: #4A2F20;
   cursor: pointer;
 }
@@ -353,8 +353,8 @@ h1, h2, h3, h4 {
   width: clamp(40px, 11vw, 58px);
   height: clamp(50px, 13vw, 64px);
   border-radius: 12px;
-  border: 1px solid rgba(127,85,57,0.28);
-  background: #EDE0D4;
+  border: 1px solid var(--line);
+  background: var(--base);
   color: #ffffff;
   font-size: clamp(20px, 5vw, 28px);
   font-weight: 600;
@@ -455,7 +455,7 @@ textarea:focus-visible {
   background: var(--cocoa);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 6px 6px 14px rgba(127, 85, 57, 0.32), -4px -4px 12px rgba(255, 255, 255, 0.4);
+  box-shadow:var(--sh-out);
 }
 
 .button.dark:hover {
@@ -707,7 +707,7 @@ svg {
 }
 
 .rank-table .leaderboard-badges .admin-badge {
-  box-shadow: 2px 2px 5px rgba(127, 85, 57, 0.18), -2px -2px 5px rgba(255, 255, 255, 0.55);
+  box-shadow:var(--sh-out);
 }
 
 @media (max-width: 480px) {
@@ -895,7 +895,7 @@ svg {
   margin-right: -6px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(2px 4px 6px rgba(127, 85, 57, 0.28));
+  filter: drop-shadow(2px 4px 6px var(--line));
 }
 
 /* ---- EXP ranks: border art around avatars, badge corner, rank line ---- */
@@ -955,7 +955,7 @@ svg {
   text-transform: uppercase;
   color: #4a2f20;
   background: var(--sand, #e6ccb2);
-  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.55), inset -1px -1px 2px rgba(127, 85, 57, 0.25);
+  box-shadow:var(--sh-in);
 }
 .rank-line {
   display: inline-flex;

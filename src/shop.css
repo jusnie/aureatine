@@ -1,6 +1,6 @@
 .shop-catalog {
-  --shop-raised: 8px 8px 16px rgba(127, 85, 57, 0.2), -8px -8px 16px rgba(255, 255, 255, 0.75);
-  --shop-pressed: inset 4px 4px 8px rgba(127, 85, 57, 0.2), inset -4px -4px 8px rgba(255, 255, 255, 0.7);
+  --shop-raised: var(--sh-out);
+  --shop-pressed: var(--sh-in);
   color: #4a2f20;
   margin-top: 28px;
 }
@@ -26,7 +26,7 @@
   gap: 10px;
   padding: 10px 20px 10px 12px;
   border-radius: 999px;
-  background: #ede0d4;
+  background: var(--base);
   box-shadow: var(--shop-raised);
 }
 .shop-balance strong { font-size: 24px; }
@@ -37,7 +37,7 @@
   align-self: start;
   padding: 18px;
   border-radius: 24px;
-  background: #ede0d4;
+  background: var(--base);
   box-shadow: var(--shop-raised);
 }
 .shop-filters summary {
@@ -61,7 +61,7 @@
   padding: 8px 12px;
   border: 0;
   border-radius: 14px;
-  background: #ede0d4;
+  background: var(--base);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -95,7 +95,7 @@
   border: 0;
   border-radius: 14px;
   padding: 0 12px;
-  background: #ede0d4;
+  background: var(--base);
   color: inherit;
   font: inherit;
   box-shadow: var(--shop-pressed);
@@ -107,7 +107,7 @@
   min-width: 0;
   padding: 10px;
   border-radius: 22px;
-  background: #ede0d4;
+  background: var(--base);
   box-shadow: var(--shop-raised);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -187,14 +187,14 @@
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 6px 6px 12px rgba(127, 85, 57, 0.28), -4px -4px 10px rgba(255, 255, 255, 0.5);
+  box-shadow:var(--sh-out);
 }
 .shop-card-placeholder .shop-card-media { cursor: default; }
 .shop-card-placeholder { transform: none; }
 .shop-soon {
   padding: 6px 12px;
   border-radius: 999px;
-  background: #ede0d4;
+  background: var(--base);
   color: #6b4a38;
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -209,7 +209,7 @@
   padding: 0;
   border: 0;
   border-radius: 28px;
-  background: #ede0d4;
+  background: var(--base);
   color: #4a2f20;
   box-shadow: var(--shop-raised);
   overflow: auto;
@@ -222,7 +222,7 @@
   padding: 0 16px;
   border: 0;
   border-radius: 14px;
-  background: #ede0d4;
+  background: var(--base);
   color: #4a2f20;
   font: inherit;
   font-weight: 600;
@@ -265,9 +265,9 @@
   .shop-card, .shop-card:hover { transition: none; transform: none; }
 }
 .shop-sheet .redemption-warning { display: block; font-size: 13px; line-height: 1.6; color: #4a2f20; margin-top: 12px; }
-.shop-sheet .redemption-confirm { margin-top: 15px; padding: 15px; background: #ede0d4; border-radius: 14px; box-shadow: var(--shop-raised); }
+.shop-sheet .redemption-confirm { margin-top: 15px; padding: 15px; background: var(--base); border-radius: 14px; box-shadow: var(--shop-raised); }
 .shop-sheet .redemption-confirm .text-button { display: block; margin: 12px 0 0; font-size: 13px; }
-.shop-sheet .redemption-success { display: block; background: #ede0d4; color: #4a2f20; padding: 14px; border-radius: 14px; box-shadow: var(--shop-raised); }
+.shop-sheet .redemption-success { display: block; background: var(--base); color: #4a2f20; padding: 14px; border-radius: 14px; box-shadow: var(--shop-raised); }
 .shop-sheet .redemption-success strong, .shop-sheet .redemption-success span, .shop-sheet .redemption-success small { display: block; }
 .shop-sheet .reward-redemption .button { min-height: 48px; width: 100%; }
 .shop-sheet .reward-size-picker > p { font-size: 13px; color: #6b4a38; margin: 10px 0 0; }
@@ -294,7 +294,7 @@
   margin: 0;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #ede0d4;
+  background: var(--base);
   box-shadow: var(--shop-pressed);
   color: #4a2f20;
   font-size: 12px;
@@ -340,7 +340,7 @@
 }
 
 /* Back button, top left of each product page */
-.shop-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; margin-bottom: 14px; border-radius: 999px; background: #ede0d4; color: #4a2f20; font: 600 14px/1 'DM Sans', sans-serif; text-decoration: none; box-shadow: var(--shop-raised); transition: transform .2s ease; }
+.shop-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; margin-bottom: 14px; border-radius: 999px; background: var(--base); color: #4a2f20; font: 600 14px/1 'DM Sans', sans-serif; text-decoration: none; box-shadow: var(--shop-raised); transition: transform .2s ease; }
 .shop-back svg { transform: rotate(180deg); }
 .shop-back:hover { transform: translateX(-2px); }
 .shop-back:focus-visible { outline: 2px solid #4a2f20; outline-offset: 3px; }
