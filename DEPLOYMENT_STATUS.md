@@ -51,6 +51,7 @@
 - Staff: kind picker cards with icons and value line; scanner buttons with icons; manual code in one box per letter. Local, not pushed.
 - Rewards brands: light logo plates so black logos show; "Browse brand" styled as a button. Local, not pushed.
 - Reviews footer now reads "These reviews are from the latest reviews of the gym, as of October 15, 2026." Local, not pushed.
+  - Superseded: the whole reviews block was removed from the site on 2026-12-24 (section, Google link row, data file and styles).
 - Leaderboard rank column and avatar gap tightened. Local, not pushed.
 - Open: 24-hour task timer and Cardio 30 mins task (needs product decision and SQL change).
 - Tasks: daily check-in and new Cardio 30 minutes task (30 points, once per Philippine date) show a live countdown to the midnight reset. SQL: new task name in the check constraint and claim function; existing checks pass (full-sql, tasks-sql). Local, not pushed. Run supabase/aureatine-full-setup.sql before using the Cardio task.
