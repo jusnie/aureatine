@@ -19,6 +19,12 @@ function AssistantReply({ message }) {
 }
 export default function ChatWidget({ paused = false }) {
   const [open, setOpen] = useState(false)
+  // The header's AI item opens the same panel as the floating launcher.
+  useEffect(() => {
+    const openFromNav = () => setOpen(true)
+    window.addEventListener('aureatine:open-chat', openFromNav)
+    return () => window.removeEventListener('aureatine:open-chat', openFromNav)
+  }, [])
   const [adultAccess, setAdultAccess] = useState(false)
   const [ageDenied, setAgeDenied] = useState(false)
   const [pageHidden, setPageHidden] = useState(document.hidden)
