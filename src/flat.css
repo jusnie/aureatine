@@ -29,8 +29,11 @@ body {
   color: var(--ink);
 }
 
+/* theme.css forced every heading to #ffffff for the old dark shell. Forcing ink
+   here instead broke headings inside filled panels (ink on brown). Inheriting
+   lets a panel that sets white keep it, and normal sections still get body ink. */
 h1, h2, h3, h4 {
-  color: var(--ink);
+  color: inherit;
 }
 
 a {
