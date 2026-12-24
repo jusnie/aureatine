@@ -1,0 +1,272 @@
+/* Flat theme layer.
+   The site was built as neumorphism: every raised surface was the page colour plus a
+   light shadow and a brown shadow. This file loads last, so it moderates all 18 other
+   stylesheets instead of rewriting them:
+   - tokens re-pointed: near-white page, white cards, flat elevation, brown accents
+   - drifting light fields kept as elements and animations, but reduced to a whisper
+   - surfaces that only read as surfaces because of their bevel get a hairline border
+   Motion is untouched: GSAP, the drift, tilt cards and the cursor all still run. */
+
+:root {
+  --base: #faf6f1;
+  --surface: #ffffff;
+  --ink: #2e1e15;
+  --muted: #6e5344;
+  --line: rgba(46, 30, 21, 0.12);
+  --accent: #7f5539;
+  --cocoa: #7f5539;
+--mist: var(--ink);
+  --red: var(--error);
+--sh-out: 0 1px 2px rgba(46, 30, 21, 0.06), 0 1px 1px rgba(46, 30, 21, 0.04);
+  --sh-in: inset 0 0 0 1px rgba(46, 30, 21, 0.10);
+  --sh-press: inset 0 1px 3px rgba(46, 30, 21, 0.12);
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--base);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--line);
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.atmosphere::before {
+  background: radial-gradient(circle, rgba(127, 85, 57, 0.03), rgba(127, 85, 57, 0) 62%);
+}
+.atmosphere::after {
+  background: radial-gradient(circle, rgba(127, 85, 57, 0.02), rgba(127, 85, 57, 0) 62%);
+}
+.bg-drift.drift-a,
+.bg-drift.drift-b,
+.bg-drift.drift-c {
+  background: radial-gradient(circle, rgba(127, 85, 57, 0.035), rgba(127, 85, 57, 0) 68%);
+}
+
+.auth-status-error,
+.chat-offline,
+.chat-message.assistant,
+.chat-thinking,
+.chat-compose,
+.chat-compose form>button:disabled,
+.chat-error,
+
+.chat-polished,
+.reply-avatar,
+.chat-polished .assistant-row .chat-message.assistant,
+.thinking-face,
+.chat-polished .chat-compose,
+.chat-polished .chat-compose form,
+.chat-mode-switch,
+.chat-mode-switch>button[aria-pressed=true],
+.nutrition-symbol,
+.nutrition-submit:disabled,
+.nutrition-stats>div,
+.nutrition-ai,
+.supplement-guidance,
+.chat-coach .chat-suggestions button,
+.coach-age-gate>div,
+.community-initial,
+.leaderboard-video,
+.leaderboard-steps li>span,
+.share-card-preview,
+.share-preview-placeholder,
+.member-qr,
+.member-qr code,
+.staff-role-label,
+.staff-success,
+.own-rank-marker,
+.rank-table tr.is-current-member td,
+.rank-table tr.is-current-member .member-initial,
+.admin-badge.label-badge.label-member,
+.admin-badge.label-badge.label-student,
+.admin-badge.label-badge.label-staff,
+.button.light,
+.hero-image,
+.ribbon,
+.shake-crop,
+.map-placeholder,
+.initials span:nth-child(3n),
+.footer,
+.team-board,
+.team-tag,
+.team-tag:before,
+.team-tag:after,
+.tag-initial,
+.earn-panel,
+.connection-note,
+.form-message,
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-track,
+.map-frame,
+.account-link[aria-current=page],
+.hero-copy .little-pill,
+
+.breeze-board,
+.hanging-rig:before,
+.hanging-yarn,
+.hanging-yarn:after,
+.divider-line,
+.chapter-chip>span,
+.team-chapter .breeze-board,
+.team-chapter .team-tag,
+.team-chapter .tag-initial,
+.wallet-status>span,
+.club-side,
+.points-explainer,
+.club-switch button>span,
+.gift-emblem>span,.gift-emblem>i,
+.step-marker,
+.community-bridge,
+.leaderboard-intro,
+.rank-table th,
+.top-rank,
+.member-initial,
+.empty-ranking-icon,
+.join-controls,
+.join-controls .form-message,
+.reward-brand-options button[aria-pressed=true],
+.reward-product-card .reward-redeemed-count,
+.redemption-confirm {
+  background: var(--surface);
+}
+
+.auth-status-success,
+.auth-status-error,
+.chat-offline,
+.chat-message.assistant,
+.chat-thinking,
+.chat-compose,
+.chat-compose form>button:disabled,
+.chat-error,
+
+.chat-polished,
+.welcome-bot,
+.chat-polished .chat-message.user,
+.reply-avatar,
+.chat-polished .assistant-row .chat-message.assistant,
+.thinking-face,
+.chat-polished.is-thinking .chat-avatar,
+.chat-polished .chat-compose,
+.chat-polished .chat-compose form,
+.chat-polished .chat-compose form:focus-within,
+.chat-polished .chat-compose form>button,
+.chat-mode-switch,
+.chat-mode-switch>button[aria-pressed=true],
+.nutrition-symbol,
+.nutrition-submit:disabled,
+.nutrition-stats>div,
+.nutrition-ai,
+.supplement-guidance,
+.chat-coach .chat-suggestions button,
+.coach-age-gate>div,
+.community-initial,
+.leaderboard-video,
+.leaderboard-steps li>span,
+.lc-blob,
+.share-card-preview,
+.share-card-preview>img,
+.share-preview-placeholder,
+.member-qr,
+.member-qr code,
+.staff-role-label,
+.staff-success,
+.own-rank-marker,
+.rank-table tr.is-current-member td,
+.rank-table tr.is-current-member .member-initial,
+.admin-badge.label-badge.label-member,
+.admin-badge.label-badge.label-student,
+.admin-badge.label-badge.label-staff,
+.button.light,
+.hero-image,
+.ribbon,
+.shake-crop,
+.map-placeholder,
+.initials span:nth-child(3n),
+.footer,
+.team-board,
+.team-tag,
+.team-tag:before,
+.team-tag:after,
+.tag-initial,
+.earn-panel,
+.connection-note,
+.form-message,
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-track,
+.map-frame,
+.account-link[aria-current=page],
+.hero-copy .little-pill,
+.button.dark:hover,
+.team-tag:hover,
+
+.breeze-board,
+.hanging-rig:before,
+.hanging-yarn,
+.breeze-board .team-tag,
+.breeze-board .team-tag:hover,
+.hanging-yarn:after,
+.divider-line,
+.chapter-chip>span,
+.team-chapter .breeze-board,
+.team-chapter .team-tag,
+.team-chapter .tag-initial,
+.wallet-status>span,
+.club-side,
+.points-explainer,
+.club-switch button>span,
+.gift-emblem>span,.gift-emblem>i,
+.step-marker,
+.community-bridge,
+.leaderboard-intro,
+.rank-table th,
+.top-rank,
+.member-initial,
+.empty-ranking-icon,
+.join-controls,
+.join-controls .form-message,
+.reward-brand-options button[aria-pressed=true],
+.reward-product-card .reward-redeemed-count,
+.redemption-confirm,
+.hero-image.is-tilting,
+
+.motion-toggle,
+.back-top {
+  border: 1px solid var(--line);
+}
+
+.wallet, .rewards-banner, .announcement, .team-anchor, .chat-header,
+.button.dark, .nutrition-submit, .chat-compose form > button, .footer {
+  box-shadow: none;
+}
+
+.ai-intro .welcome-bot {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* The Aurels unit label sat in #6B4A38 on the brown wallet; cream reads on it. */
+.balance-amount > span:last-of-type {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* These sat at 3.4:1 on the near-white page; the muted token reads at 5.9:1. */
+.coupon-kicker,
+.coupon-head-text > p,
+.coupon-brand,
+.coupon-desc,
+.coupon-note {
+  color: var(--muted);
+}

@@ -33,3 +33,7 @@ Impeccable 4.5.2 portable skill files are installed in `.agents/skills/impeccabl
 
 ## Required UI-change preflight
 For each UI change, select and read the applicable installed skills before editing. Read the existing component/styles and DESIGN.md, then apply relevant guidance explicitly to the requested change. Prefer small incumbent-preserving refinements; do not force incompatible skills together. Record which guidance changed the implementation and run the available browser/build checks plus aislop. Report warnings honestly; a passing build is not a clean static scan. Use Impeccable's guidance-only fallback, never download its engine without approval.
+
+## Media tooling
+
+`hyperframes` (devDependency only) renders HTML/GSAP into MP4 — it is a video tool, not a UI framework. Never import it from `src/` or add it to the site bundle; use it for marketing clips only.

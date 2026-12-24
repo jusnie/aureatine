@@ -5,7 +5,7 @@ html.lc-active *:not(input):not(textarea):not(select):not([contenteditable="true
 .lc-stage { position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; filter: url(#lc-goo); }
 
 .lc-blob { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform;
-  background: radial-gradient(circle at 35% 30%, #f0d2a6 0%, #B07A50 45%, #7F5539 100%); box-shadow: 0 0 0 1px rgba(127,85,57,.25); }
+  background: radial-gradient(circle at 35% 30%, #f0d2a6 0%, #B07A50 45%, #7F5539 100%); box-shadow:var(--sh-out); }
 
 .lc-core { width: 30px; height: 30px; animation: lc-morph 3.2s ease-in-out infinite;
   transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1); }
