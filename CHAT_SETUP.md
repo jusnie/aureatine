@@ -84,7 +84,9 @@ Review NVIDIA's applicable account/model terms and licenses before public launch
 Provider terms link: https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf
 Model page from screenshot: https://build.nvidia.com/z-ai/glm-5.3-flash
 
-GitHub Pages hosts the UI only and cannot run this server API; the calculator still works locally. Use the backend-capable deployment for chat. Set `CHAT_ENABLED=false` to disable the server, or `VITE_CHAT_ENABLED=false` plus rebuild to hide the widget.
+GitHub Pages hosts the UI only and cannot run this server API; the calculator still works locally. Use the backend-capable deployment for chat. Set `CHAT_ENABLED=false` to disable the server, or `VITE_CHAT_ENABLED=false` plus rebuild to hide the AI page entry points and route.
+
+The assistant lives on its own page at `/ai` (header item and mobile tab both link there). There is no floating launcher.
 
 ## Verification
 `node checks/chat-api.mjs`, `node checks/nvidia-api.mjs` and `node checks/nutrition-v2.mjs` exercise mocked provider requests, consent/age/calculator checks, final-answer parsing and errors. Builds validate the UI. These are NOT live model responses or authorization tests.

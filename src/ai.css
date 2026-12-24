@@ -1,0 +1,50 @@
+/* Aureatine AI page: the assistant gets a room of its own instead of a floating panel. */
+.ai-page{padding-block:clamp(24px,4vw,54px) 96px}
+.ai-shell{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:start}
+.ai-intro{position:sticky;top:24px}
+.ai-intro .welcome-bot{margin:0 0 22px}
+.ai-intro .chat-label{font-size:8px;letter-spacing:1.3px;color:#6B4A38}
+.ai-title{font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(38px,4.4vw,56px);line-height:1.07;letter-spacing:-.045em;margin:16px 0 0}
+.ai-title em{font-family:Georgia,serif;font-style:italic;font-weight:400}
+.ai-lede{font-size:14px;line-height:1.8;color:#4A2F20;max-width:360px;margin-top:16px}
+.ai-intro .coach-method{margin-top:22px;max-width:380px}
+.ai-intro .shortcut-hint{font-size:10px;line-height:1.7;margin-top:18px;color:#6B4A38}
+.ai-intro .chat-suggestions{margin-top:12px;max-width:430px}
+.ai-intro .chat-suggestions button{min-height:60px}
+.ai-intro .chat-suggestions .coach-prompt-copy{flex:1}
+.ai-intro .coach-boundary{font-size:10px;line-height:1.7;color:#6B4A38;margin-top:18px;max-width:380px}
+
+/* The conversation reuses the assistant's interior styling, composed as a page card. */
+.ai-chat .chat-panel{width:100%;height:min(720px,calc(100dvh - 190px));margin:0;border-radius:24px;animation:none;transform:none}
+.ai-chat .chat-panel .chat-header{border-radius:24px 24px 0 0}
+/* The translucent bar put brown text on tan at 2.8:1. A solid brown bar restores
+   the white title the stylesheet already asked for: 7.2:1, cream status at 5.6:1. */
+.ai-chat .chat-panel .chat-header{background:#7F5539}
+.ai-chat .chat-header h2{color:#ffffff}
+.ai-chat .chat-header p,.ai-chat .chat-beta{color:#EDE0D4}
+.ai-chat .chat-header .chat-avatar{background:#EDE0D4;border-color:rgba(237,224,212,.45)}
+/* Solid brown behind the 18+ confirmation: white on tan was 2.8:1. */
+.ai-chat .chat-panel .nutrition-submit{background:#7F5539}
+.ai-chat .chat-panel .coach-age-gate{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.ai-empty{margin:2px 0 4px;padding:18px;border:1px dashed rgba(127,85,57,.28);border-radius:12px;font-size:11px;line-height:1.7;color:#6B4A38;text-align:center}
+.motion-paused .ai-page *,.tab-hidden .ai-page *{animation-play-state:paused!important}
+
+@media(max-width:1000px){
+  .ai-shell{grid-template-columns:1fr;gap:26px}
+  .ai-intro{position:static}
+  .ai-title{font-size:clamp(34px,7vw,46px)}
+  .ai-lede,.ai-intro .coach-method,.ai-intro .coach-boundary,.ai-intro .chat-suggestions{max-width:none}
+  .ai-chat .chat-panel{height:min(640px,calc(100dvh - 250px));min-height:420px}
+}
+@media(max-width:760px){
+  .ai-page{padding-block:14px 26px}
+  /* Phone: land straight in the conversation; the intro reads underneath it. */
+  .ai-shell{display:flex;flex-direction:column;gap:22px}
+  .ai-chat{order:-1}
+  .ai-intro .welcome-bot{width:46px;height:46px;margin-bottom:16px}
+  /* Sized so the composer clears the fixed tab bar on first paint. */
+  .ai-chat .chat-panel{height:max(360px,calc(100dvh - 300px));min-height:0;border-radius:20px}
+  .ai-chat .chat-panel .chat-header{border-radius:20px 20px 0 0}
+  .ai-chat .chat-panel .coach-age-gate{justify-content:flex-start;padding:24px 20px}
+  .ai-title{font-size:clamp(30px,8.4vw,38px)}
+}
