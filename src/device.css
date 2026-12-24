@@ -37,6 +37,5 @@
 [data-device="mobile"] .nav-actions .icon-link { display: none; }
 [data-device="mobile"] main { padding-bottom: 112px; }
 [data-device="mobile"] .footer { padding-bottom: 130px; }
-[data-device="mobile"] .aureatine-chat { right: 14px; bottom: 96px; }
 [data-device="mobile"] .brand-logo img { height: 46px; }
 .brand-logo img { display: block; height: 58px; width: auto; }
