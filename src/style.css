@@ -159,7 +159,7 @@ output.form-message{display:block}
 @media(max-width:550px){.reward-brand-options .reward-brand-tile .reward-brand-logo{height:72px}}
 
 /* Layout polish pass: 44px tap targets, legible small labels, calmer floating controls. */
-.nav-actions>a,.nav-actions>button,.icon-link,.account-link,button[aria-label*="navigation" i]{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.nav-actions>a,.icon-link,.account-link{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .nav-actions{gap:6px}
 .password-input button{min-width:44px;min-height:44px;font-size:12px;padding:0 10px}
 .motion-tools{right:16px;bottom:16px;gap:8px}
@@ -193,3 +193,13 @@ output.form-message{display:block}
 
 /* how-it-works video in the taste section (16:9, same crop as the old still) */
 .shake-crop.shake-crop-16x9 video{width:100%;height:100%;object-fit:cover;display:block;background:#1d130d;}
+
+/* Nav: Home / Menu / AI / Settings. AI opens the assistant, Settings is the account entry. */
+.menu-button{display:none}
+.nav button.nav-ai{display:inline-flex;align-items:center;gap:7px;border:0;background:none;font:inherit;font-size:13px;color:inherit;padding:10px 0;position:relative;letter-spacing:0}
+.nav button.nav-ai svg{color:#6B4A38}
+.nav button.nav-ai:hover{color:#4A2F20}
+@media(max-width:760px){
+  .nav button.nav-ai{padding:12px}
+  .menu-button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+}

@@ -6,14 +6,15 @@
   bottom: calc(10px + env(safe-area-inset-bottom));
   z-index: 90;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 4px;
   padding: 8px;
   border-radius: 24px;
   background: #ede0d4;
   box-shadow: 8px 8px 16px rgba(127, 85, 57, 0.22), -8px -8px 16px rgba(255, 255, 255, 0.7);
 }
-[data-device="mobile"] .mobile-tabbar a {
+[data-device="mobile"] .mobile-tabbar a,
+[data-device="mobile"] .mobile-tabbar button {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -30,14 +31,12 @@
   color: #4a2f20;
   box-shadow: inset 3px 3px 6px rgba(127, 85, 57, 0.25), inset -3px -3px 6px rgba(255, 255, 255, 0.7);
 }
-[data-device="mobile"] .mobile-tabbar a span { white-space: nowrap; }
+[data-device="mobile"] .mobile-tabbar a span,
+[data-device="mobile"] .mobile-tabbar button span { white-space: nowrap; }
+[data-device="mobile"] .mobile-tabbar button { border: 0; background: none; font-family: inherit; cursor: pointer; }
 [data-device="mobile"] .nav-actions .icon-link { display: none; }
 [data-device="mobile"] main { padding-bottom: 112px; }
 [data-device="mobile"] .footer { padding-bottom: 130px; }
 [data-device="mobile"] .aureatine-chat { right: 14px; bottom: 96px; }
 [data-device="mobile"] .brand-logo img { height: 46px; }
 .brand-logo img { display: block; height: 58px; width: auto; }
-
-/* Inbox icon stays visible in the phone header when logged in. */
-[data-device="mobile"] .nav-actions .icon-link.inbox-nav { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
-[data-device="mobile"] .nav-actions .icon-link.inbox-nav span { display: none; }
