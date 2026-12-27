@@ -1,6 +1,7 @@
 import { CHAT_SERVER_TIMEOUT_MS, CHAT_RECOVERY_MIN_REMAINING_MS } from '../shared/chatTiming.js'
 import { readSSE, finalAnswerFilter } from '../shared/chatStream.js'
 import { estimateNutrition, nutritionContext } from '../shared/nutrition.js'
+import { CHAT_MODES, chatModeBlock } from '../shared/chatModes.js'
 const buckets = new Map()
 const WINDOW = 60_000
 const INSTRUCTIONS = `You are Aureatine AI, an adult-only fitness/nutrition guide for Aureatine and APEX Fitness Gym. Match the user's English or Filipino naturally. Be friendly and practical, not a certified trainer, doctor or salesperson. Give general education, not diagnoses, treatment, guaranteed results or clinical advice. Never encourage extreme dieting, maximal lifts, training through pain or supplement doses. For urgent symptoms such as chest pain/fainting recommend prompt emergency help. For minors, pregnancy/breastfeeding, medical conditions or eating-disorder concerns avoid personalized calorie, macro, supplement and weight-change advice; recommend qualified help. Never ask for contact details, medical records, passwords or keys.
@@ -50,6 +51,8 @@ export default async function handler(req, res) {
   let body
   try { body = await getBody(req) } catch { return reply(res, 400, { error: 'The message is invalid or too long.' }) }
   if (!body || body.consent !== true || !Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 12) return reply(res, 400, { error: 'Please agree to message processing and send a shorter conversation.' })
+  const mode = body.mode === undefined ? 'ai' : String(body.mode)
+  if (!CHAT_MODES.includes(mode)) return reply(res, 400, { error: 'Choose AI mode or Coach mode.' })
   if (body.provider !== 'gemini') return reply(res, 400, { error: 'Our AI provider has changed. Refresh this page and agree to Google message processing before sending.' })
   let total = 0
   for (const message of body.messages) {
@@ -94,7 +97,7 @@ export default async function handler(req, res) {
         method: 'POST', signal: controller.signal,
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: INSTRUCTIONS + calculatorContext + (calculatorContext ? '\nKeep this explanation under 100 words. State the supplied maintenance and protein estimates accurately, then give two practical next steps. Do not repeat the full calculator input list.' : '\nFor simple questions answer in one or two sentences. Otherwise use at most 120 words.') }] },
+          systemInstruction: { parts: [{ text: INSTRUCTIONS + chatModeBlock(mode, { calculator: Boolean(calculatorContext) }) + calculatorContext + (calculatorContext ? ' State the supplied maintenance and protein estimates accurately, then give two practical next steps.' : '') }] },
           contents: body.messages.map(({ role, content }) => ({ role: role === 'assistant' ? 'model' : 'user', parts: [{ text: content }] })),
           generationConfig: { temperature: .5, topP: 1, maxOutputTokens: attempt ? 2560 : calculatorContext ? 1800 : 1200, ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}) }
         })
